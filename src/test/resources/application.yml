@@ -1,0 +1,14 @@
+langchain4j:
+  open-ai:
+    chat-model:
+      # 测试只验证 Spring 上下文能启动，不会真正调用模型接口。
+      api-key: test-api-key
+      base-url: http://localhost
+      model-name: test-model
+      timeout: 1s
+    streaming-chat-model:
+      # 测试只验证 Spring 上下文能启动，不会真正调用模型接口。
+      api-key: test-api-key
+      base-url: http://localhost
+      model-name: test-model
+      timeout: 1s

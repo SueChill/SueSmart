@@ -1,9 +1,49 @@
 spring:
   application:
     name: langchain4j-study
+  config:
+    import: optional:file:.env[.properties]
+  data:
+    redis:
+      host: "${REDIS_HOST:localhost}"
+      port: "${REDIS_PORT:6379}"
+      password: "${REDIS_PASSWORD:}"
+      database: "${REDIS_DATABASE:0}"
 
-openai:
-  api-key: ${OPENAI_API_KEY:}
-  base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
-  model: ${OPENAI_MODEL:}
-  timeout: ${OPENAI_TIMEOUT:60s}
+chat:
+  memory:
+    max-messages: "${CHAT_MEMORY_MAX_MESSAGES:10}"
+  input:
+    max-length: "${CHAT_INPUT_MAX_LENGTH:4000}"
+  log:
+    max-length: "${CHAT_LOG_MAX_LENGTH:1000}"
+
+langchain4j:
+  open-ai:
+    chat-model:
+      api-key: "${OPENAI_API_KEY:}"
+      base-url: "${OPENAI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}"
+      model-name: "${OPENAI_MODEL:qwen-plus}"
+      timeout: "${OPENAI_TIMEOUT:60s}"
+      log-requests: "${OPENAI_LOG_REQUESTS:false}"
+      log-responses: "${OPENAI_LOG_RESPONSES:false}"
+    streaming-chat-model:
+      api-key: "${OPENAI_API_KEY:}"
+      base-url: "${OPENAI_BASE_URL:https://dashscope.aliyuncs.com/compatible-mode/v1}"
+      model-name: "${OPENAI_MODEL:qwen-plus}"
+      timeout: "${OPENAI_TIMEOUT:60s}"
+      log-requests: "${OPENAI_LOG_REQUESTS:false}"
+      log-responses: "${OPENAI_LOG_RESPONSES:false}"
+
+weather:
+  qweather:
+    api-key: "${HEFENG_API_KEY:}"
+    api-base-url: "${HEFENG_API_BASE_URL:}"
+    key-id: "${HEFENG_KEY_ID:}"
+    project-id: "${HEFENG_PROJECT_ID:}"
+    private-key: "${HEFENG_PRIVATE_KEY:}"
+    jwt-expire-seconds: "${HEFENG_JWT_EXPIRE_SECONDS:900}"
+    weather-base-url: "${HEFENG_WEATHER_BASE_URL:https://devapi.qweather.com}"
+    geo-base-url: "${HEFENG_GEO_BASE_URL:https://geoapi.qweather.com}"
+    lang: "${HEFENG_LANG:zh}"
+    unit: "${HEFENG_UNIT:m}"
